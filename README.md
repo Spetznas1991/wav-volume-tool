@@ -115,7 +115,7 @@ python test_wav_gain.py          # 先跑自检
 .\build\build_exe.ps1            # 生成 dist\WavVolumeTool\ 和 zip
 ```
 
-详细步骤（含发布流程、GitHub Actions）见 [docs/BUILD.md](docs/BUILD.md)。
+详细步骤（含发布流程）见 [docs/BUILD.md](docs/BUILD.md)。
 
 ## 常见问题
 

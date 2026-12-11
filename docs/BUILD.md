@@ -23,7 +23,6 @@ build/
   make_icon.py         图标生成脚本
   build_exe.ps1        一键打包
 docs/screenshot.png    界面截图
-.github/workflows/    自动打包发布
 ```
 
 ## 跑自检
@@ -58,30 +57,25 @@ python test_wav_gain.py
 
 ## 发布新版本
 
-### 方式 A：手动（最直观）
+全流程手动，不依赖 CI（本项目有意不使用 GitHub Actions，省掉环境差异带来的折腾）：
 
-1. 改版本号（需要的话），提交改动
-2. 打 tag 并推送：
+1. 改代码 → `python test_wav_gain.py` 确认全绿
+2. `.\build\build_exe.ps1` 生成 `dist\WAV-Volume-Tool.zip`
+3. 提交并推送：
    ```powershell
-   git tag v1.0.0
-   git push origin v1.0.0
+   git add -A
+   git commit -m "release: v1.0.1"
+   git push
    ```
-3. 打开仓库 → Releases → **Draft a new release** → 选刚推的 tag
-4. 标题写 `v1.0.0`，把 `dist\WAV-Volume-Tool.zip` 拖进附件区
-5. 发布
+4. 打 tag：
+   ```powershell
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+5. 仓库 → Releases → **Draft a new release** → 选刚推的 tag → 标题写 `v1.0.1`
+6. 把 `dist\WAV-Volume-Tool.zip` 拖进附件区 → **Publish release**
 
-### 方式 B：GitHub Actions 自动（推荐）
-
-仓库里已经配好 `.github/workflows/release.yml`：推送 `v*` 标签时，自动在 Windows runner 上跑自检、打包、上传 zip 并创建 Release。
-
-```powershell
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-到 Actions 页面看进度，结束后 Releases 里就会多一个带 zip 的版本。
-
-也可以手动触发：Actions → Build and Release → Run workflow（只跑构建，不发布）。
+> 想撤销一次发错的 tag：`git push origin :refs/tags/v1.0.1` 删远端，`git tag -d v1.0.1` 删本地，改完重新打。
 
 ## 注意事项
 
