@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 构建产物
+_build/
+build/_work/
+dist/
+*.spec
+*.zip
+
+# 工具自身产生的临时文件
+_testtmp/
+*_vol.wav
+*.bak
+*.tmp
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
