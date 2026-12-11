@@ -672,6 +672,7 @@ def parse_args(argv: list[str]) -> tuple[list[str], tuple[str, float, str | None
 
 def main() -> None:
     _enable_dpi()
+    wg.fix_console_encoding()
     paths, auto = parse_args(sys.argv[1:])
     root = tk.Tk()
     app = App(root, paths)

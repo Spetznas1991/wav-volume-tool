@@ -111,6 +111,7 @@ def test_structure_preserved(path: Path, opts: wg.Opts):
 
 
 def main():
+    wg.fix_console_encoding()   # Windows 英文区域控制台编不出中文，避免自检假失败
     tmp = Path(__file__).resolve().parent / "_testtmp"
     if tmp.exists():
         import shutil

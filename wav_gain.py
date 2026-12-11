@@ -64,6 +64,21 @@ class WavError(Exception):
     """素材无法处理时抛出，消息直接给用户看。"""
 
 
+def fix_console_encoding() -> None:
+    """让控制台不会因为编不出中文而崩溃。
+
+    Windows 英文区域的控制台默认是 cp1252，`print("中文")` 会直接抛
+    UnicodeEncodeError（CI 的 Windows runner 就是这种情况）。这里把编码错误
+    降级成替换字符：中文区域照常显示，英文区域显示 ?，但不会中断处理。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if stream is not None and hasattr(stream, "reconfigure"):
+                stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 # ---------------------------------------------------------------- 数据结构
 
 
@@ -558,6 +573,7 @@ def _fmt_row(r: Report) -> str:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    fix_console_encoding()
     ap = argparse.ArgumentParser(
         prog="wav_gain",
         description="批量调节 WAV 音量：只改采样数据，格式/头部/其他 chunk 完全不变。",

@@ -12,6 +12,10 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      # Windows runner 的控制台是 cp1252，不设这个的话 print 中文会 UnicodeEncodeError
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -37,7 +41,13 @@ jobs:
 
       - name: Package zip
         shell: pwsh
-        run: Compress-Archive -Path dist/WavVolumeTool -DestinationPath dist/WAV-Volume-Tool.zip
+        run: |
+          New-Item -ItemType Directory dist/stage | Out-Null
+          Copy-Item dist/WavVolumeTool dist/stage/WavVolumeTool -Recurse
+          Copy-Item *.bat dist/stage
+          Copy-Item README.md dist/stage
+          Copy-Item demo dist/stage -Recurse
+          Compress-Archive -Path dist/stage/* -DestinationPath dist/WAV-Volume-Tool.zip
 
       - uses: actions/upload-artifact@v4
         with:
